@@ -1,0 +1,1494 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FORGE Athletics — Shoreditch, London</title>
+    <meta
+      name="description"
+      content="Underground CrossFit and strength facility in Shoreditch, London. No mirrors. No machines. Built in Shoreditch. Forged for life."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Space+Grotesk:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+      :root {
+        --bg: #0c0c0c;
+        --surface: #141414;
+        --card: #1a1a1a;
+        --text: #f0f0f0;
+        --muted: #8a8a8a;
+        --concrete: #8a8a8a;
+        --red: #e02020;
+        --red-dim: rgba(224, 32, 32, 0.12);
+        --border: rgba(255, 255, 255, 0.06);
+        --dot-grid: #151515;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 400;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* ─── NAV ─────────────────────────────────── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        padding: 0 40px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .nav-logo {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 24px;
+        color: var(--text);
+        letter-spacing: 0.04em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 36px;
+        list-style: none;
+      }
+
+      .nav-links a {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 600;
+        font-size: 15px;
+        color: var(--muted);
+        text-decoration: none;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      .nav-cta {
+        background: var(--red);
+        color: #fff !important;
+        padding: 10px 20px;
+        font-family: "Barlow Condensed", sans-serif !important;
+        font-weight: 700 !important;
+        font-size: 14px !important;
+        letter-spacing: 0.1em !important;
+        text-transform: uppercase !important;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+
+      .nav-cta:hover {
+        background: #c01010 !important;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+        cursor: pointer;
+        padding: 4px;
+        background: none;
+        border: none;
+      }
+
+      .hamburger span {
+        display: block;
+        width: 28px;
+        height: 3px;
+        background: var(--text);
+        transition: all 0.3s;
+      }
+
+      .mobile-menu {
+        display: none;
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        padding: 24px 40px;
+        flex-direction: column;
+        gap: 24px;
+        z-index: 999;
+      }
+
+      .mobile-menu.open {
+        display: flex;
+      }
+
+      .mobile-menu a {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 22px;
+        color: var(--text);
+        text-decoration: none;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .mobile-menu .nav-cta {
+        display: inline-block;
+        text-align: center;
+      }
+
+      /* ─── HERO ────────────────────────────────── */
+      #hero {
+        min-height: 100vh;
+        background-color: var(--bg);
+        background-image: radial-gradient(circle, #1a1a1a 1px, transparent 1px);
+        background-size: 24px 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 120px 40px 80px;
+        position: relative;
+      }
+
+      .hero-forge {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: clamp(80px, 14vw, 180px);
+        color: var(--text);
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        line-height: 0.9;
+        opacity: 0;
+      }
+
+      .hero-athletics {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 600;
+        font-size: clamp(20px, 3vw, 40px);
+        color: var(--concrete);
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        margin-top: 12px;
+        opacity: 0;
+      }
+
+      .hero-rule {
+        width: 100%;
+        height: 2px;
+        background: var(--red);
+        margin: 28px 0 20px;
+      }
+
+      .hero-location {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 14px;
+        color: var(--muted);
+        letter-spacing: 0.05em;
+        margin-bottom: 40px;
+      }
+
+      .hero-ctas {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 16px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        background: var(--red);
+        color: #fff;
+        border: none;
+        padding: 16px 32px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: background 0.2s;
+      }
+
+      .btn-primary:hover {
+        background: #c01010;
+      }
+
+      .btn-secondary {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 16px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        background: transparent;
+        color: var(--muted);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        padding: 14px 32px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.2s;
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--text);
+        color: var(--text);
+      }
+
+      /* ─── SECTION COMMON ──────────────────────── */
+      section {
+        padding: 100px 40px;
+      }
+
+      .section-heading {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: clamp(48px, 6vw, 80px);
+        color: var(--text);
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
+        margin-bottom: 60px;
+        border-left: 4px solid var(--red);
+        padding-left: 20px;
+      }
+
+      /* ─── MANIFESTO ───────────────────────────── */
+      #manifesto {
+        background: var(--bg);
+        text-align: center;
+        padding: 120px 40px;
+      }
+
+      .manifesto-line-1 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: clamp(42px, 6vw, 72px);
+        color: var(--text);
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
+        line-height: 1;
+        margin-bottom: 24px;
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+
+      .manifesto-line-2 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(16px, 2vw, 32px);
+        color: var(--muted);
+        font-weight: 300;
+        margin-bottom: 32px;
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+
+      .manifesto-line-3 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: clamp(32px, 4.5vw, 56px);
+        color: var(--text);
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
+        margin-bottom: 24px;
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+
+      .manifesto-line-3 .red-word {
+        color: var(--red);
+      }
+
+      .manifesto-line-4 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(16px, 1.8vw, 28px);
+        color: var(--muted);
+        font-style: italic;
+        font-weight: 300;
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+
+      /* ─── PROGRAMME ───────────────────────────── */
+      #programme {
+        background: var(--bg);
+        border-top: 1px solid var(--border);
+      }
+
+      .programme-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+      }
+
+      .programme-card {
+        background: var(--card);
+        border-top: 3px solid var(--red);
+        padding: 40px 32px;
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      .programme-card-name {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 28px;
+        color: var(--text);
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        margin-bottom: 6px;
+      }
+
+      .programme-card-price {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 36px;
+        color: var(--red);
+        margin-bottom: 20px;
+      }
+
+      .programme-card-price span {
+        font-size: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+
+      .programme-card ul {
+        list-style: none;
+        margin-bottom: 24px;
+      }
+
+      .programme-card ul li {
+        font-size: 14px;
+        color: var(--muted);
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .programme-card ul li::before {
+        content: "—";
+        color: var(--red);
+        flex-shrink: 0;
+        font-weight: 700;
+      }
+
+      .programme-card-tagline {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 13px;
+        color: var(--muted);
+        font-style: italic;
+        margin-bottom: 28px;
+      }
+
+      .programme-cta {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--red);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: gap 0.2s;
+      }
+
+      .programme-cta:hover {
+        gap: 10px;
+      }
+
+      /* ─── FACILITY ────────────────────────────── */
+      #facility {
+        background: var(--bg);
+        border-top: 1px solid var(--border);
+      }
+
+      .facility-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+      }
+
+      .facility-panel {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 3/4;
+      }
+
+      .facility-panel img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(0.7) contrast(1.1);
+        transition: transform 0.5s ease;
+      }
+
+      .facility-panel:hover img {
+        transform: scale(1.04);
+      }
+
+      .facility-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(0, 0, 0, 0.75);
+        padding: 18px 20px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 16px;
+        color: var(--text);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      /* ─── COACHES ─────────────────────────────── */
+      #coaches {
+        background: var(--surface);
+      }
+
+      .coaches-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+      }
+
+      .coach-card {
+        background: var(--card);
+        padding: 36px 28px;
+        border-top: 1px solid var(--border);
+      }
+
+      .coach-role-tag {
+        display: inline-block;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--red);
+        background: var(--red-dim);
+        padding: 4px 10px;
+        margin-bottom: 16px;
+      }
+
+      .coach-name {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 32px;
+        color: var(--text);
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+        margin-bottom: 12px;
+        line-height: 1;
+      }
+
+      .coach-bio {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.7;
+        margin-bottom: 16px;
+      }
+
+      .coach-quote {
+        font-size: 14px;
+        color: var(--text);
+        font-style: italic;
+        border-left: 2px solid var(--red);
+        padding-left: 14px;
+        line-height: 1.5;
+      }
+
+      /* ─── RESULTS ─────────────────────────────── */
+      #results {
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 100px 40px;
+      }
+
+      .results-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2px;
+        text-align: center;
+      }
+
+      .result-item {
+        padding: 48px 24px;
+        background: var(--card);
+      }
+
+      .result-number {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: clamp(56px, 6vw, 96px);
+        color: var(--red);
+        line-height: 1;
+        margin-bottom: 8px;
+      }
+
+      .result-zero {
+        font-size: clamp(40px, 5vw, 72px) !important;
+        letter-spacing: 0.04em;
+      }
+
+      .result-label {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      /* ─── TESTIMONIALS ────────────────────────── */
+      #testimonials {
+        background: var(--bg);
+        border-top: 1px solid var(--border);
+      }
+
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+      }
+
+      .testimonial-card {
+        background: var(--card);
+        padding: 40px 32px;
+      }
+
+      .testimonial-quote-mark {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 80px;
+        color: var(--red);
+        line-height: 0.7;
+        margin-bottom: 20px;
+        display: block;
+      }
+
+      .testimonial-text {
+        font-size: 16px;
+        color: var(--text);
+        line-height: 1.7;
+        margin-bottom: 24px;
+        font-weight: 300;
+      }
+
+      .testimonial-attribution {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      /* ─── TIMETABLE ───────────────────────────── */
+      #timetable {
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+      }
+
+      .timetable-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .timetable {
+        display: grid;
+        grid-template-columns: 100px repeat(6, 1fr);
+        min-width: 700px;
+        gap: 2px;
+      }
+
+      .timetable-header {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        padding: 14px 12px;
+        text-align: center;
+        background: var(--bg);
+      }
+
+      .timetable-time {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--muted);
+        padding: 14px 12px;
+        background: var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        letter-spacing: 0.05em;
+      }
+
+      .timetable-cell {
+        padding: 14px 10px;
+        text-align: center;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .cell-crossfit {
+        background: var(--red-dim);
+        color: var(--red);
+        border: 1px solid rgba(224, 32, 32, 0.25);
+      }
+
+      .cell-strength {
+        background: rgba(138, 138, 138, 0.08);
+        color: var(--muted);
+        border: 1px solid var(--border);
+      }
+
+      .cell-closed {
+        background: var(--bg);
+        color: rgba(138, 138, 138, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.03);
+      }
+
+      .timetable-legend {
+        display: flex;
+        gap: 24px;
+        margin-top: 24px;
+        flex-wrap: wrap;
+      }
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .legend-dot {
+        width: 12px;
+        height: 12px;
+        flex-shrink: 0;
+      }
+
+      /* ─── JOIN ────────────────────────────────── */
+      #join {
+        background: var(--bg);
+        border-top: 1px solid var(--border);
+        text-align: center;
+        padding: 120px 40px;
+      }
+
+      .join-ready {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: clamp(80px, 12vw, 160px);
+        color: var(--text);
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        line-height: 0.9;
+        margin-bottom: 28px;
+      }
+
+      .join-rule {
+        width: 80px;
+        height: 2px;
+        background: var(--red);
+        margin: 0 auto 40px;
+      }
+
+      .join-form {
+        max-width: 560px;
+        margin: 48px auto 0;
+        text-align: left;
+      }
+
+      .form-row {
+        margin-bottom: 16px;
+      }
+
+      .form-row label {
+        display: block;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 600;
+        font-size: 13px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+
+      .form-row input,
+      .form-row textarea,
+      .form-row select {
+        width: 100%;
+        background: var(--card);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 15px;
+        padding: 14px 16px;
+        outline: none;
+        transition: border-color 0.2s;
+        appearance: none;
+      }
+
+      .form-row input:focus,
+      .form-row textarea:focus,
+      .form-row select:focus {
+        border-color: var(--red);
+      }
+
+      .form-row textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+
+      .form-row select option {
+        background: var(--card);
+      }
+
+      .btn-submit {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 18px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        background: var(--red);
+        color: #fff;
+        border: none;
+        padding: 18px 48px;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 8px;
+        transition: background 0.2s;
+      }
+
+      .btn-submit:hover {
+        background: #c01010;
+      }
+
+      /* ─── FOOTER ──────────────────────────────── */
+      footer {
+        background: var(--bg);
+        border-top: 1px solid var(--border);
+        padding: 60px 40px 40px;
+      }
+
+      .footer-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+
+      .footer-brand-name {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 28px;
+        color: var(--text);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 8px;
+      }
+
+      .footer-tagline {
+        font-size: 13px;
+        color: var(--muted);
+        font-style: italic;
+      }
+
+      .footer-col-heading {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+
+      .footer-address,
+      .footer-contact {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .footer-contact a {
+        color: var(--muted);
+        text-decoration: none;
+        display: block;
+        transition: color 0.2s;
+      }
+
+      .footer-contact a:hover {
+        color: var(--text);
+      }
+
+      .footer-bottom {
+        border-top: 1px solid var(--border);
+        padding-top: 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .footer-bottom-text {
+        font-size: 12px;
+        color: rgba(138, 138, 138, 0.5);
+      }
+
+      .footer-bottom a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 12px;
+        transition: color 0.2s;
+      }
+
+      .footer-bottom a:hover {
+        color: var(--text);
+      }
+
+      /* ─── RESPONSIVE ──────────────────────────── */
+      @media (max-width: 900px) {
+        nav {
+          padding: 0 20px;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .hamburger {
+          display: flex;
+        }
+
+        section {
+          padding: 80px 20px;
+        }
+
+        #hero {
+          padding: 100px 20px 60px;
+        }
+
+        #manifesto {
+          padding: 80px 20px;
+        }
+
+        #join {
+          padding: 80px 20px;
+        }
+
+        .programme-grid,
+        .facility-grid,
+        .coaches-grid,
+        .results-grid,
+        .testimonials-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-inner {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .hero-forge {
+          font-size: 100px;
+        }
+
+        .join-ready {
+          font-size: 80px;
+        }
+
+        .results-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ─── NAV ─────────────────────────────────── -->
+    <nav>
+      <a href="#hero" class="nav-logo">FORGE</a>
+      <ul class="nav-links">
+        <li><a href="#programme">Programme</a></li>
+        <li><a href="#facility">Facility</a></li>
+        <li><a href="#join">Join</a></li>
+        <li><a href="#join" class="nav-cta">Free Week</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#programme" class="mobile-menu-link">Programme</a>
+      <a href="#facility" class="mobile-menu-link">Facility</a>
+      <a href="#join" class="mobile-menu-link">Join</a>
+      <a href="#join" class="nav-cta mobile-menu-link">Free Week</a>
+    </div>
+
+    <!-- ─── HERO ────────────────────────────────── -->
+    <section id="hero">
+      <div class="hero-forge" id="heroForge">FORGE</div>
+      <div class="hero-athletics" id="heroAthletics">Athletics</div>
+      <div class="hero-rule"></div>
+      <p class="hero-location">Shoreditch, London &middot; Est. 2019</p>
+      <div class="hero-ctas">
+        <a href="#join" class="btn-primary">Start Your Free Week</a>
+        <a href="#facility" class="btn-secondary">See The Facility</a>
+      </div>
+    </section>
+
+    <!-- ─── MANIFESTO ───────────────────────────── -->
+    <section id="manifesto">
+      <div class="manifesto-line-1" id="mLine1">THIS IS NOT A GYM.</div>
+      <div class="manifesto-line-2" id="mLine2">
+        This is what happens when you stop making excuses.
+      </div>
+      <div class="manifesto-line-3" id="mLine3">
+        NO MIRRORS. NO MACHINES. NO <span class="red-word">BULLSHIT.</span>
+      </div>
+      <div class="manifesto-line-4" id="mLine4">Just the work.</div>
+    </section>
+
+    <!-- ─── PROGRAMME ───────────────────────────── -->
+    <section id="programme">
+      <h2 class="section-heading">The Programme</h2>
+      <div class="programme-grid">
+        <div class="programme-card" data-card>
+          <div class="programme-card-name">CrossFit Foundations</div>
+          <div class="programme-card-price">£89<span>/month</span></div>
+          <ul>
+            <li>For people starting from scratch</li>
+            <li>Technique before intensity</li>
+            <li>4 classes/week max</li>
+            <li>Movement coaching included</li>
+          </ul>
+          <div class="programme-card-tagline">"The right way to begin."</div>
+          <a href="#join" class="programme-cta">Join This Track &rarr;</a>
+        </div>
+
+        <div class="programme-card" data-card>
+          <div class="programme-card-name">WOD Classes</div>
+          <div class="programme-card-price">£109<span>/month</span></div>
+          <ul>
+            <li>Intermediate to advanced</li>
+            <li>Daily programming</li>
+            <li>Open gym access</li>
+            <li>Community competitions</li>
+          </ul>
+          <div class="programme-card-tagline">
+            "Come in and be better than yesterday."
+          </div>
+          <a href="#join" class="programme-cta">Join This Track &rarr;</a>
+        </div>
+
+        <div class="programme-card" data-card>
+          <div class="programme-card-name">Strength &amp; Conditioning</div>
+          <div class="programme-card-price">£129<span>/month</span></div>
+          <ul>
+            <li>Barbell-focused: squat, deadlift, press, clean</li>
+            <li>Structured 12-week cycles</li>
+            <li>For athletes who want numbers</li>
+            <li>Open gym access included</li>
+          </ul>
+          <div class="programme-card-tagline">"Get strong. Stay strong."</div>
+          <a href="#join" class="programme-cta">Join This Track &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── FACILITY ────────────────────────────── -->
+    <section id="facility">
+      <h2 class="section-heading">The Facility</h2>
+      <div class="facility-grid">
+        <div class="facility-panel">
+          <img
+            src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1400&auto=format&fit=crop&q=80"
+            alt="FORGE Athletics gym floor — 1,200 sq ft of training space"
+            loading="lazy"
+          />
+          <div class="facility-caption">1,200 Sq Ft Of Floor Space</div>
+        </div>
+
+        <div class="facility-panel">
+          <img
+            src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1200&auto=format&fit=crop&q=80"
+            alt="Olympic barbells and weight plates at FORGE Athletics"
+            loading="lazy"
+          />
+          <div class="facility-caption">12 Platforms. 200KG Bars.</div>
+        </div>
+
+        <div class="facility-panel">
+          <img
+            src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=1200&auto=format&fit=crop&q=80"
+            alt="Athlete training hard at FORGE Athletics"
+            loading="lazy"
+          />
+          <div class="facility-caption">Coaches Who Actually Train</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── COACHES ─────────────────────────────── -->
+    <section id="coaches">
+      <h2 class="section-heading">The Coaches</h2>
+      <div class="coaches-grid">
+        <div class="coach-card">
+          <span class="coach-role-tag">Founder &amp; Head Coach</span>
+          <div class="coach-name">Marcus Webb</div>
+          <p class="coach-bio">
+            Ex-Army Physical Training Instructor, 12 years service. L3 CrossFit
+            Coach. Founded FORGE in 2019 after running conditioning programmes
+            for 200 soldiers.
+          </p>
+          <p class="coach-quote">
+            "I ran a PTI programme for 200 soldiers. I can fix your squat."
+          </p>
+        </div>
+
+        <div class="coach-card">
+          <span class="coach-role-tag">CrossFit Coach — Weightlifting</span>
+          <div class="coach-name">Priya Nair</div>
+          <p class="coach-bio">
+            British 69kg weightlifting silver medallist 2021. CrossFit Level 2
+            Trainer. Competing and coaching simultaneously since 2018.
+          </p>
+          <p class="coach-quote">
+            "Technique first. Always. Without exception."
+          </p>
+        </div>
+
+        <div class="coach-card">
+          <span class="coach-role-tag">Strength Coach — Nutritionist</span>
+          <div class="coach-name">Danny Osei</div>
+          <p class="coach-bio">
+            Former rugby union player. BSc Sports Science, University of
+            Loughborough. Specialises in strength development and performance
+            nutrition.
+          </p>
+          <p class="coach-quote">
+            "Strong people are harder to kill and more useful in general."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── RESULTS ─────────────────────────────── -->
+    <section id="results">
+      <div class="results-grid">
+        <div class="result-item">
+          <div class="result-number" data-target="847" data-counter>0</div>
+          <div class="result-label">Members</div>
+        </div>
+
+        <div class="result-item">
+          <div class="result-number" data-target="4.9" data-counter-star>
+            4.9★
+          </div>
+          <div class="result-label">Average Rating</div>
+        </div>
+
+        <div class="result-item">
+          <div class="result-number" data-target="6" data-counter>0</div>
+          <div class="result-label">Years Running</div>
+        </div>
+
+        <div class="result-item">
+          <div class="result-number result-zero">ZERO.</div>
+          <div class="result-label">Excuses Accepted</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TESTIMONIALS ────────────────────────── -->
+    <section id="testimonials">
+      <h2 class="section-heading">What They Say</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <span class="testimonial-quote-mark">&ldquo;</span>
+          <p class="testimonial-text">
+            Lost 18kg in six months. My doctor asked what happened. I told him I
+            started at FORGE.
+          </p>
+          <div class="testimonial-attribution">
+            Katie Morrison — Bethnal Green
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <span class="testimonial-quote-mark">&ldquo;</span>
+          <p class="testimonial-text">
+            Did my first pull-up at 43. Then my first muscle-up at 44. Never
+            thought either was possible.
+          </p>
+          <div class="testimonial-attribution">Robert Adeyemi — Hackney</div>
+        </div>
+
+        <div class="testimonial-card">
+          <span class="testimonial-quote-mark">&ldquo;</span>
+          <p class="testimonial-text">
+            Competed at Regionals eighteen months after walking in with zero
+            fitness. The coaching is genuinely elite.
+          </p>
+          <div class="testimonial-attribution">Sam Park — Clerkenwell</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TIMETABLE ───────────────────────────── -->
+    <section id="timetable">
+      <h2 class="section-heading">This Week</h2>
+      <div class="timetable-wrapper">
+        <div class="timetable">
+          <!-- Header row -->
+          <div class="timetable-header"></div>
+          <div class="timetable-header">Mon</div>
+          <div class="timetable-header">Tue</div>
+          <div class="timetable-header">Wed</div>
+          <div class="timetable-header">Thu</div>
+          <div class="timetable-header">Fri</div>
+          <div class="timetable-header">Sat</div>
+
+          <!-- 06:00 -->
+          <div class="timetable-time">06:00</div>
+          <div class="timetable-cell cell-crossfit">CrossFit WOD</div>
+          <div class="timetable-cell cell-strength">S&amp;C</div>
+          <div class="timetable-cell cell-crossfit">CrossFit WOD</div>
+          <div class="timetable-cell cell-strength">S&amp;C</div>
+          <div class="timetable-cell cell-crossfit">CrossFit WOD</div>
+          <div class="timetable-cell cell-crossfit">CrossFit WOD</div>
+
+          <!-- 12:00 -->
+          <div class="timetable-time">12:00</div>
+          <div class="timetable-cell cell-strength">S&amp;C</div>
+          <div class="timetable-cell cell-crossfit">CrossFit WOD</div>
+          <div class="timetable-cell cell-closed">Closed</div>
+          <div class="timetable-cell cell-crossfit">CrossFit WOD</div>
+          <div class="timetable-cell cell-strength">S&amp;C</div>
+          <div class="timetable-cell cell-crossfit">CrossFit WOD</div>
+
+          <!-- 18:00 -->
+          <div class="timetable-time">18:00</div>
+          <div class="timetable-cell cell-crossfit">CrossFit WOD</div>
+          <div class="timetable-cell cell-crossfit">CrossFit WOD</div>
+          <div class="timetable-cell cell-strength">S&amp;C</div>
+          <div class="timetable-cell cell-crossfit">CrossFit WOD</div>
+          <div class="timetable-cell cell-crossfit">CrossFit WOD</div>
+          <div class="timetable-cell cell-closed">Closed</div>
+        </div>
+
+        <div class="timetable-legend">
+          <div class="legend-item">
+            <div
+              class="legend-dot"
+              style="
+                background: var(--red-dim);
+                border: 1px solid rgba(224, 32, 32, 0.25);
+              "
+            ></div>
+            CrossFit WOD
+          </div>
+          <div class="legend-item">
+            <div
+              class="legend-dot"
+              style="
+                background: rgba(138, 138, 138, 0.08);
+                border: 1px solid var(--border);
+              "
+            ></div>
+            Strength &amp; Conditioning
+          </div>
+          <div class="legend-item">
+            <div
+              class="legend-dot"
+              style="
+                background: var(--bg);
+                border: 1px solid rgba(255, 255, 255, 0.03);
+              "
+            ></div>
+            Closed
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── JOIN ────────────────────────────────── -->
+    <section id="join">
+      <div class="join-ready">READY?</div>
+      <div class="join-rule"></div>
+      <a
+        href="#join-form"
+        class="btn-primary"
+        style="font-size: 18px; padding: 20px 48px; letter-spacing: 0.1em"
+      >
+        Start Your Free Week &rarr;
+      </a>
+
+      <form class="join-form" id="join-form" onsubmit="handleFormSubmit(event)">
+        <div class="form-row">
+          <label for="name">Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Your name"
+            required
+          />
+        </div>
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="your@email.com"
+            required
+          />
+        </div>
+        <div class="form-row">
+          <label for="goal">What's your goal?</label>
+          <textarea
+            id="goal"
+            name="goal"
+            placeholder="Tell us what you want to achieve..."
+            rows="3"
+          ></textarea>
+        </div>
+        <div class="form-row">
+          <label for="experience">Experience Level</label>
+          <select id="experience" name="experience" required>
+            <option value="" disabled selected>Select your level</option>
+            <option value="beginner">Complete beginner</option>
+            <option value="some">Some gym experience</option>
+            <option value="competitive">Competitive athlete</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-submit">Submit</button>
+      </form>
+    </section>
+
+    <!-- ─── FOOTER ──────────────────────────────── -->
+    <footer>
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand-name">Forge Athletics</div>
+          <p class="footer-tagline">Built in Shoreditch. Forged for life.</p>
+        </div>
+        <div>
+          <div class="footer-col-heading">Address</div>
+          <address class="footer-address" style="font-style: normal">
+            Unit 7, Rivington Street<br />
+            Shoreditch<br />
+            London EC2A 3QP
+          </address>
+        </div>
+        <div>
+          <div class="footer-col-heading">Contact</div>
+          <div class="footer-contact">
+            <a href="tel:+442077394821">+44 20 7739 4821</a>
+            <a href="mailto:hello@forgeathletics.co.uk"
+              >hello@forgeathletics.co.uk</a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-bottom-text"
+          >&copy; 2026 FORGE Athletics Ltd. All rights reserved.</span
+        >
+        <a href="https://rightontech.org" target="_blank" rel="noopener"
+          >Site by Right On Technologies</a
+        >
+      </div>
+    </footer>
+
+    <!-- ─── SCRIPTS ─────────────────────────────── -->
+    <script>
+      /* ── Mobile menu ──────────────────────── */
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      hamburger.addEventListener("click", () => {
+        mobileMenu.classList.toggle("open");
+      });
+
+      document.querySelectorAll(".mobile-menu-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.remove("open");
+        });
+      });
+
+      /* ── GSAP Hero ────────────────────────── */
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.to("#heroForge", {
+        opacity: 1,
+        x: 0,
+        duration: 0.4,
+        ease: "power4.out",
+        delay: 0.1,
+        from: { x: -60, opacity: 0 },
+      });
+
+      gsap.fromTo(
+        "#heroForge",
+        { x: -60, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.4, ease: "power4.out", delay: 0.1 },
+      );
+
+      gsap.fromTo(
+        "#heroAthletics",
+        { x: -60, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.4, ease: "power4.out", delay: 0.2 },
+      );
+
+      /* ── GSAP Manifesto ───────────────────── */
+      const manifestoLines = ["#mLine1", "#mLine2", "#mLine3", "#mLine4"];
+
+      manifestoLines.forEach((sel, i) => {
+        gsap.fromTo(
+          sel,
+          { x: -40, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.3,
+            ease: "power3.out",
+            delay: i * 0.08,
+            scrollTrigger: {
+              trigger: "#manifesto",
+              start: "top 70%",
+              once: true,
+            },
+          },
+        );
+      });
+
+      /* ── GSAP Programme cards ─────────────── */
+      gsap.utils.toArray("[data-card]").forEach((card, i) => {
+        gsap.fromTo(
+          card,
+          { y: 40, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.5,
+            ease: "power3.out",
+            delay: i * 0.1,
+            scrollTrigger: {
+              trigger: "#programme",
+              start: "top 65%",
+              once: true,
+            },
+          },
+        );
+      });
+
+      /* ── Counters ─────────────────────────── */
+      function animateCounter(el, target, duration) {
+        const start = performance.now();
+        const isFloat = !Number.isInteger(target);
+
+        function update(now) {
+          const elapsed = now - start;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const value = target * eased;
+          el.textContent = isFloat ? value.toFixed(1) + "★" : Math.floor(value);
+          if (progress < 1) requestAnimationFrame(update);
+        }
+
+        requestAnimationFrame(update);
+      }
+
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+
+            if (el.hasAttribute("data-counter")) {
+              const target = parseInt(el.getAttribute("data-target"), 10);
+              animateCounter(el, target, 1600);
+            } else if (el.hasAttribute("data-counter-star")) {
+              const target = parseFloat(el.getAttribute("data-target"));
+              animateCounter(el, target, 1200);
+            }
+
+            counterObserver.unobserve(el);
+          });
+        },
+        { threshold: 0.5 },
+      );
+
+      document
+        .querySelectorAll("[data-counter], [data-counter-star]")
+        .forEach((el) => {
+          counterObserver.observe(el);
+        });
+
+      /* ── Form submit ──────────────────────── */
+      function handleFormSubmit(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector(".btn-submit");
+        btn.textContent = "SENT. SEE YOU MONDAY.";
+        btn.style.background = "#1a5c1a";
+        btn.disabled = true;
+      }
+    </script>
+  </body>
+</html>
